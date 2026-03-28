@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "grade": { "type": "string" },
+        "semester": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["user", "teacher", "admin"] },
+        "assignedClasses": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "googleDriveFolderId": { "type": "string", "description": "ID of the folder in Google Drive for this user." }
+      },
+      "required": ["username", "role"]
+    },
+    "ReadingSession": {
+      "title": "Reading Session",
+      "description": "Records of a single reading session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "speed": { "type": "number" },
+        "errors": { "type": "number" },
+        "duration": { "type": "number" },
+        "wordsRead": { "type": "number" },
+        "totalWords": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "errorWords": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "lessonId", "date"]
+    },
+    "QuizResult": {
+      "title": "Quiz Result",
+      "description": "Records of a quiz taken after a reading session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "score": { "type": "number" },
+        "correctAnswers": { "type": "number" },
+        "totalQuestions": { "type": "number" }
+      },
+      "required": ["userId", "lessonId", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/reading_sessions/{sessionId}": {
+      "schema": "ReadingSession",
+      "description": "Reading session records."
+    },
+    "/quiz_results/{resultId}": {
+      "schema": "QuizResult",
+      "description": "Quiz result records."
+    }
+  }
+}
